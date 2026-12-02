@@ -1,13 +1,16 @@
-import { createContext, useEffect, useRef, useState } from "react"
+import { createContext, useEffect, useRef, useState, useContext } from "react"
 
 const CurrentUserContext = createContext()
 
 function TaskItem({ task, onToggle }) {
+  const currentUser = useContext(CurrentUserContext);
+
   return (
     <li className="flex items-baseline">
       <label>
         <input type="checkbox" checked={task.done} onChange={onToggle} />
         {task.done ? <s>{task.title}</s> : task.title}
+        {currentUser === task.assignee && (<mark className="mx-1">à moi</mark>)}
       </label>
       <small className="ml-2">({task.assignee})</small>
     </li>
@@ -21,6 +24,7 @@ function TaskList() {
   const [error, setError] = useState(null)
 
   const inputRef = useRef(null)
+  const currentUser = useContext(CurrentUserContext)
 
   useEffect(() => {
     inputRef.current?.focus()
@@ -52,7 +56,7 @@ function TaskList() {
     if (newTitle === "") {
       return
     }
-    setTasks([...tasks, { id: Date.now(), title: newTitle, assignee: "Ada", done: false }])
+    setTasks([...tasks, { id: Date.now(), title: newTitle, assignee: currentUser, done: false }])
     setNewTitle("")
     inputRef.current.focus()
   }
