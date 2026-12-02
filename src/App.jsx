@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from "react"
+import { createContext, useEffect, useRef, useState } from "react"
+
+const CurrentUserContext = createContext()
 
 function TaskItem({ task, onToggle }) {
   return (
@@ -79,10 +81,20 @@ function TaskList() {
 }
 
 export default function App() {
+  const [currentUser, setCurrentUser] = useState("Ada")
+
   return (
-    <>
+    <CurrentUserContext value={currentUser}>
       <header className="container">
         <h1>Lovelace Factory</h1>
+        <label>
+        Je suis
+        <select value={currentUser} onChange={e => setCurrentUser(e.target.value)}>
+          <option>Ada</option>
+          <option>Grace</option>
+          <option>Hedy</option>
+        </select>
+      </label>
       </header>
       <main className="container">
         <TaskList />
@@ -90,6 +102,6 @@ export default function App() {
       <footer className="container">
         <small>Atelier hooks React · Ada Tech School</small>
       </footer>
-    </>
+    </CurrentUserContext>
   );
 }
